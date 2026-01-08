@@ -205,3 +205,15 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Project-specific
+# Generated screenshots and outputs
+*.png
+*.jpg
+*.jpeg
+*.pdf
+screenshot*.png
+
+# Test outputs
+test_output/
+outputs/

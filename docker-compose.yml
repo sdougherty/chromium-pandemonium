@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # Selenium Standalone Chrome - Headless browser
+  chrome:
+    image: selenium/standalone-chrome:latest
+    container_name: headless-chrome
+    ports:
+      - "4444:4444"   # Selenium WebDriver port
+      - "7900:7900"   # VNC port (optional, for debugging)
+    shm_size: 2gb     # Shared memory size for Chrome
+    environment:
+      - SE_NODE_MAX_SESSIONS=5
+      - SE_NODE_SESSION_TIMEOUT=300
+      - SE_VNC_NO_PASSWORD=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4444/wd/hub/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chrome-network
+
+  # Chrome Controller API - Flask REST API
+  chrome-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chrome-controller-api
+    ports:
+      - "5000:5000"   # API port
+    environment:
+      - CHROME_HOST=chrome
+      - CHROME_PORT=4444
+    depends_on:
+      chrome:
+        condition: service_healthy
+    networks:
+      - chrome-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+networks:
+  chrome-network:
+    driver: bridge
