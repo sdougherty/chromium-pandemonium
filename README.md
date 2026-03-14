@@ -1,4 +1,4 @@
-# chromium-pandemonium
+# well-architected-tool
 
 **Headless Chrome Docker Setup with Interactive Bash Interface**
 
@@ -52,7 +52,7 @@ A complete Docker-based solution for running headless Chrome with a REST API and
 
 ```bash
 git clone <repository-url>
-cd chromium-pandemonium
+cd well-architected-tool
 ```
 
 ### 2. Start the Services
@@ -381,7 +381,7 @@ done
 ## 📦 Project Structure
 
 ```
-chromium-pandemonium/
+well-architected-tool/
 ├── chrome_api.py         # Flask REST API server
 ├── chrome.sh             # Interactive bash script
 ├── docker-compose.yml    # Docker Compose configuration

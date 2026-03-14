@@ -1,8 +1,8 @@
-# CLAUDE.md - AI Assistant Guide for chromium-pandemonium
+# CLAUDE.md - AI Assistant Guide for well-architected-tool
 
 ## Project Overview
 
-**chromium-pandemonium** is a Python-based project (currently in early setup phase).
+**well-architected-tool** is a Python-based project (currently in early setup phase).
 
 ### Current State
 - **Stage**: Initial repository setup
@@ -16,7 +16,7 @@
 
 ### Current Layout
 ```
-chromium-pandemonium/
+well-architected-tool/
 ├── .git/               # Git repository data
 ├── .gitignore          # Python-focused gitignore
 └── README.md           # Project readme
@@ -24,9 +24,9 @@ chromium-pandemonium/
 
 ### Expected Structure (As Project Develops)
 ```
-chromium-pandemonium/
+well-architected-tool/
 ├── src/                # Main source code directory
-│   └── chromium_pandemonium/  # Main package
+│   └── well_architected_tool/  # Main package
 │       ├── __init__.py
 │       ├── core/       # Core functionality
 │       ├── utils/      # Utility functions
@@ -215,7 +215,7 @@ from pathlib import Path
 
 from third_party_lib import SomeClass
 
-from chromium_pandemonium.core import utils
+from well_architected_tool.core import utils
 
 
 def process_data(
@@ -351,7 +351,7 @@ For this codebase, use this approach:
 
 ## Project-Specific Notes
 
-### Project Name: chromium-pandemonium
+### Project Name: well-architected-tool
 The name suggests this project may involve:
 - Chromium browser automation
 - Web scraping or testing
@@ -403,7 +403,7 @@ ruff format .
 mypy src/
 
 # Run (update as project develops)
-python -m chromium_pandemonium
+python -m well_architected_tool
 # or
 python src/main.py
 ```
